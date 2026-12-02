@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lost In Egypt – Quiz</title>
+<style>
+:root{--bg:#fbf6ea;--card:#fff;--tx:#2b2418;--mu:#7a6e58;--ac:#b8741a;--ok:#1f8a4c;--okb:#e3f5ea;--no:#c0392b;--nob:#fbe6e3;--bd:#e3d8bf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a14;--card:#2a261d;--tx:#f1e9d6;--mu:#a99d83;--ac:#e0a04a;--ok:#5fd08a;--okb:#1d3a2a;--no:#ff8a7a;--nob:#43211d;--bd:#443d2d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1a14;--card:#2a261d;--tx:#f1e9d6;--mu:#a99d83;--ac:#e0a04a;--ok:#5fd08a;--okb:#1d3a2a;--no:#ff8a7a;--nob:#43211d;--bd:#443d2d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 2px;color:var(--ac)}
+.sub{color:var(--mu);margin:0 0 14px;font-size:14px}
+h2{font-size:17px;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ac)}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:8px 0}
+.q.ok{background:var(--okb);border-color:var(--ok)}.q.no{background:var(--nob);border-color:var(--no)}
+.q p{margin:0 0 6px}
+label{display:block;padding:4px 0;cursor:pointer}
+input[type=radio]{margin-right:8px;transform:scale(1.2)}
+select,input[type=text]{width:100%;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.row>*{flex:1 1 140px}
+.fb{font-size:14px;margin-top:6px;color:var(--no)}
+.box{font-style:italic;color:var(--mu);margin:4px 0}
+button{font:inherit;font-weight:bold;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 18px;margin:8px 8px 8px 0;cursor:pointer}
+button.sec{background:var(--mu)}
+#score{display:none;text-align:center;background:var(--card);border:2px solid var(--ac);border-radius:14px;padding:16px;margin:16px 0}
+#score b{font-size:34px;color:var(--ac)}
+</style></head><body><main>
+<h1>Lost In Egypt – Quiz</h1>
+<p class="sub">Grade 4 A/B · Answer all questions, then press Submit.</p>
+<div id="app"></div>
+<div id="score"></div>
+<button id="sub">Submit</button><button id="rst" class="sec">Try again</button>
+</main>
+<script>
+const TF=[["Ancient Egypt developed along the River Nile.",1],["Modern Egypt has many ruined temples and palaces from ancient times.",1],["The ancient Egyptians travelled by horses along the Nile.",0],["The Nile crocodile was one of the dangers of the river.",1],["All people could enter ancient Egyptian temples.",0],["Ancient Egyptians believed that life continued after death.",1],["Nobody knows exactly how the pyramids were built.",1],["Ancient Egyptians were not interested in the sun.",0]];
+const MT=[["The black land","The land flooded by the Nile"],["The red land","A hot and dry land"],["The sun was painted as being pushed by","A giant scarab beetle"],["The pyramids","Were built as tombs for kings"],["Ancient Egyptians travelled","By boat along the Nile"]];
+const MC=[["What was the ancient Egyptian writing system called?",["Hieroglyphs","Latin","Arabic"],0],["What language helped people understand hieroglyphs?",["English","French","Ancient Greek"],2],["What was the best way to become rich and important in ancient Egypt?",["Learning to write","Travelling by boat","Building houses"],0],["Who could enter ancient Egyptian temples?",["Everyone","The king and priests","Only farmers"],1],["A person who ruled ancient Egypt was a:",["Scribe","Pharaoh","Farmer"],1],["A small object believed to bring good luck is an:",["Amulet","Mummy","Scribe"],0],["A society with its own culture and way of life is a:",["Tomb","Civilization","Pharaoh"],1]];
+const FL=[["A person whose job was to write and keep records was a ____.",["scribe"]],["____ is an old civilization that developed along the River Nile.",["ancient egypt"]]];
+const G5=[["Yesterday, I ___ football.",["play","played","playing"],1],["She ___ to school last week.",["go","goes","went"],2],["They ___ TV last night.",["watched","watch","watching"],0],["He ___ hard yesterday.",["study","studied","studies"],1],["We ___ a big cake two days ago.",["make","made","makes"],1],["The boy ___ the car yesterday.",["stop","stopped","stops"],1]];
+const G6=[["Cry → Cryed",0],["Go → Went",1],["Stop → Stopped",1]];
+const G7=[["Visit →",["visited"]],["See →",["saw"]],["Play →",["played"]]];
+const G8=[["I clean my room.",["i cleaned my room"]],["She goes to the park.",["she went to the park"]]];
+const G9=[["I played football yesterday.",["i didn't play football yesterday"]],["She went to school last week.",["she didn't go to school last week"]]];
+const G10=[["You cleaned your room.",["did you clean your room"]],["They went to the park.",["did they go to the park"]]];
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.?!,]+/g," ").replace(/\s+/g," ").trim();
+const app=document.getElementById("app");let items=[],n=0;
+function sec(t,note){const h=document.createElement("h2");h.textContent=t;app.appendChild(h);if(note){const d=document.createElement("div");d.className="box";d.textContent=note;app.appendChild(d)}}
+function card(txt){const d=document.createElement("div");d.className="q";const p=document.createElement("p");p.textContent=txt;d.appendChild(p);app.appendChild(d);return d}
+function radios(d,opts){const name="r"+(n++);opts.forEach((o,i)=>{const l=document.createElement("label");l.innerHTML='<input type="radio" name="'+name+'" value="'+i+'">';l.appendChild(document.createTextNode(o));d.appendChild(l)});return()=>{const c=d.querySelector("input:checked");return c?+c.value:-1}}
+function addTF(list){list.forEach((x,i)=>{const d=card((i+1)+". "+x[0]);const g=radios(d,["True","False"]);items.push({d,ok:()=>g()===(x[1]?0:1),ans:x[1]?"True":"False"})})}
+function addMC(list){list.forEach((x,i)=>{const d=card((i+1)+". "+x[0]);const g=radios(d,x[1]);items.push({d,ok:()=>g()===x[2],ans:x[1][x[2]]})})}
+function addType(list){list.forEach((x,i)=>{const d=card((i+1)+". "+x[0]);const e=document.createElement("input");e.type="text";e.autocomplete="off";e.autocapitalize="off";e.spellcheck=false;d.appendChild(e);items.push({d,ok:()=>x[1].includes(norm(e.value)),ans:x[1][0]})})}
+sec("Q1. True or False");addTF(TF);
+sec("Q2. Match the sentences with the correct answers");
+const pool=MT.map(m=>m[1]).sort(()=>Math.random()-.5);
+MT.forEach((m,i)=>{const d=card((i+1)+". "+m[0]);const s=document.createElement("select");s.innerHTML='<option value="">— choose —</option>'+pool.map(p=>"<option>"+p+"</option>").join("");d.appendChild(s);items.push({d,ok:()=>s.value===m[1],ans:m[1]})});
+sec("Q3. Choose the correct answer");addMC(MC);
+sec("Q4. Fill in the gaps","[ Scribe – Ancient Egypt ]");addType(FL);
+sec("Grammar · Q5. Choose the correct word");addMC(G5.map(x=>[x[0],x[1],x[2]]));
+sec("Q6. True or False: Is the Past Simple form of the verb correct?");addTF(G6);
+sec("Q7. Write the Past Simple form of the verb");addType(G7);
+sec("Q8. Change into the Past Simple");addType(G8);
+sec("Q9. Change into the negative form");addType(G9);
+sec("Q10. Change into the question form");addType(G10);
+document.getElementById("sub").onclick=()=>{let s=0;items.forEach(it=>{const o=it.ok();if(o)s++;it.d.className="q "+(o?"ok":"no");let f=it.d.querySelector(".fb");if(f)f.remove();if(!o){f=document.createElement("div");f.className="fb";f.textContent="Correct answer: "+it.ans;it.d.appendChild(f)}});const sc=document.getElementById("score");sc.style.display="block";const p=Math.round(s/items.length*100);sc.innerHTML="Your score<br><b>"+s+" / "+items.length+"</b><br>"+p+"%";sc.scrollIntoView({behavior:"smooth",block:"center"})};
+document.getElementById("rst").onclick=()=>location.reload();
+</script></body></html>
